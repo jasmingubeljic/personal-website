@@ -1,11 +1,8 @@
 {
-  "homepage": "https://jasmingubeljic.github.io/portfolio",
   "name": "jasmingubeljic",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
@@ -44,7 +41,6 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
-    "gh-pages": "^6.2.0",
     "typescript": "^6.0.3"
   }
 }
