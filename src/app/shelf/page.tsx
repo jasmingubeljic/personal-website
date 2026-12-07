@@ -1,31 +1,34 @@
 import Link from "next/link";
+import AdminOnly from "@/components/Auth/AdminOnly";
+import EditLink from "@/components/Auth/EditLink";
+import { listArticles } from "@/db/articles";
 import styles from "./page.module.css";
 
-export default function Articles() {
+export default async function Articles() {
+  const articles = await listArticles();
+
   return (
     <>
       <ul className={styles.ul}>
-        <li>
-          <Link
-            href="/shelf/debounce-function-issue-in-useEffect"
-            className={styles.link}
-          >
-            Debounce Function Issue in useEffect
-          </Link>
-        </li>
-        <li>
-          <Link
-            href="/shelf/accessing-localhost-from-different-devices"
-            className={styles.link}
-          >
-            Accessing Localhost from Different Devices
-          </Link>
-        </li>
-        <li>
-          <Link href="/shelf/push-footer-to-the-bottom" className={styles.link}>
-            Push Footer to the Bottom
-          </Link>
-        </li>
+        <AdminOnly>
+          <li>
+            <Link href="/admin/shelf/new" className={styles.link}>
+              + Add article
+            </Link>
+          </li>
+        </AdminOnly>
+        {articles.map(({ id, slug, title }) => (
+          <li key={id}>
+            <Link href={`/shelf/${slug}`} className={styles.link}>
+              {title}
+            </Link>
+            <EditLink
+              href={`/admin/shelf/${id}`}
+              label={`Edit ${title}`}
+              className={styles["edit-link"]}
+            />
+          </li>
+        ))}
       </ul>
     </>
   );

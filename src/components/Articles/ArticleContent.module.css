@@ -1,0 +1,85 @@
+.article pre {
+  margin: 0.5em 0;
+  padding: 1em;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family:
+    Menlo, Monaco, Consolas, "Andale Mono", "Ubuntu Mono", "Courier New",
+    monospace;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  text-shadow: none;
+  white-space: pre;
+  tab-size: 4;
+  overflow: auto;
+}
+
+.article pre code {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.25rem 0 1.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+}
+
+.tags,
+.source {
+  font-family:
+    Menlo, Monaco, Consolas, "Andale Mono", "Ubuntu Mono", "Courier New",
+    monospace;
+}
+
+.tag {
+  color: var(--muted-text);
+  text-shadow: none;
+}
+
+.tag::before {
+  content: "#" / "";
+  margin-right: 0.2em;
+  color: var(--focus);
+  font-weight: 700;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1rem;
+  color: var(--muted-text);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 0.75rem;
+  font-style: normal;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 250ms;
+}
+
+.source:hover,
+.source:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.source svg {
+  color: var(--focus);
+}

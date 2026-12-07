@@ -1,24 +1,9 @@
-import Image from "next/image";
-import styles from "./page.module.css";
-import Link from "next/link";
-import Navigation from "../components/Navigation/Navigation";
-import Footer from "../components/Footer/Footer";
+import PageContent from "@/components/PageContent/PageContent";
+import { aboutExtensions } from "@/components/Editors/AboutEditor/extensions";
+import { getPageContent } from "@/db/pages";
 
-export default function Home() {
-  return (
-    <>
-      <div className="glitch-wrapper">
-        <h1 className={`${styles["greeting-heading"]} glitch`} data-glitch="Hi">
-          Hi
-        </h1>
-      </div>
-      <h2 className={`${styles["profession-heading"]}`}>
-        I <span className={`${styles["lowercase"]}`}>am</span> Jasmin, <span className={`${styles["lowercase"]}`}>a</span> Full-stack developer
-      </h2>
+export default async function Home() {
+  const content = await getPageContent("about");
 
-      <p className={styles["about-me"]}>
-        I help businesses turn their ideas into code <span className={styles.emoji}>💪🏼 🚀</span>
-      </p>
-    </>
-  );
+  return <PageContent content={content} extensions={aboutExtensions} />;
 }
